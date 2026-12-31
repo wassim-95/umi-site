@@ -7,6 +7,7 @@ import { Component, HostListener } from '@angular/core';
 export class AppComponent {
   isMenuOpen = false;
   isScrolled = false;
+  readonly currentYear = new Date().getFullYear();
 
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;

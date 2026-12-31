@@ -12,6 +12,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RevealOnScrollDirective } from './shared/reveal-on-scroll.directive';
 import { CardComponent } from './shared/card/card.component';
 import { CountUpDirective } from './shared/directives/count-up.directive';
+import { NetworkCanvasComponent } from './shared/network-canvas/network-canvas.component';
 import { TiltDirective } from './shared/directives/tilt.directive';
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import { TiltDirective } from './shared/directives/tilt.directive';
     RevealOnScrollDirective,
     CardComponent,
     CountUpDirective,
-    TiltDirective
+    TiltDirective,
+    NetworkCanvasComponent
   ],
   imports: [
     BrowserModule,

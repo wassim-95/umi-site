@@ -19,7 +19,7 @@
   <section class="grid md:grid-cols-2 gap-8 items-start" appRevealOnScroll>
     <!-- FORMULAIRE -->
     <div class="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm">
-      <h2 class="text-base font-semibold mb-4 text-gray-900">Formulaire de contact</h2>
+      <h2 class="text-lg font-bold mb-4 text-gray-900">Formulaire de contact</h2>
 
       <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-4">
         <div *ngIf="errorMessage" class="text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
@@ -117,7 +117,7 @@
       </div>
 
       <div class="bg-white border border-gray-200 rounded-3xl p-6 space-y-3 shadow-sm">
-        <h2 class="text-base font-semibold text-gray-900">Contact WhatsApp</h2>
+        <h2 class="text-lg font-bold text-gray-900">Contact WhatsApp</h2>
         <p>
           Pour une réponse rapide, vous pouvez également nous contacter directement sur WhatsApp.
         </p>

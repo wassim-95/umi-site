@@ -130,3 +130,111 @@ app-root {
 .mobile-link:hover {
   color: #E30613;
 }
+
+/* ====== ANIMATIONS ====== */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes slow-zoom {
+  to { transform: scale(1.08); }
+}
+
+@keyframes draw-line {
+  from { transform: scaleY(0); }
+}
+
+@keyframes ring {
+  0%, 40%, 100% { transform: rotate(0); }
+  5%, 15%, 25% { transform: rotate(14deg); }
+  10%, 20%, 30% { transform: rotate(-14deg); }
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: #e30613;
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom { animation: slow-zoom 18s ease-in-out infinite alternate; }
+  .hero-panel { animation: slide-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .bell-ring { animation: ring 3.5s ease-in-out infinite; transform-origin: top center; }
+
+  /* "backwards" et non "both" : les effets de survol restent actifs une fois l'animation finie. */
+  .hero-intro > *,
+  .stagger > *,
+  .timeline > * {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .timeline > * { animation-delay: calc(var(--i, 0) * 300ms); }
+  .timeline::before { animation: draw-line 1.4s ease-out backwards; }
+  .hero-intro > * { animation-delay: calc(250ms + var(--i, 0) * 120ms); }
+
+  /* En attente tant que la section n'est pas visible (voir appRevealOnScroll). */
+  .translate-y-4.stagger > *,
+  .translate-y-4 .stagger > *,
+  .translate-y-4 .timeline > *,
+  .translate-y-4 .timeline::before { animation-play-state: paused; }
+
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(2) { --i: 1; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(3) { --i: 2; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(4) { --i: 3; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(5) { --i: 4; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(6) { --i: 5; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(7) { --i: 6; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(8) { --i: 7; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(9) { --i: 8; }
+  :is(.hero-intro, .stagger, .timeline) > :nth-child(10) { --i: 9; }
+}
+
+/* ====== CARROUSEL DES MARQUES ====== */
+.brand-carousel { overflow: hidden; }
+
+.brand-set {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.brand-set .brand-tile { width: 11rem; }
+.brand-set[aria-hidden] { display: none; }
+
+@keyframes brand-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* Sans animation (préférence du visiteur), les logos restent affichés en grille. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-carousel {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .brand-track {
+    display: flex;
+    width: max-content;
+    padding: 0.5rem 0;
+    animation: brand-scroll 35s linear infinite;
+  }
+
+  .brand-set,
+  .brand-set[aria-hidden] {
+    display: flex;
+    flex-wrap: nowrap;
+    padding-right: 0.75rem;
+  }
+
+  .brand-set .brand-tile { flex-shrink: 0; }
+  .brand-carousel:hover .brand-track { animation-play-state: paused; }
+}
